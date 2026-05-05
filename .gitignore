@@ -1,11 +1,11 @@
-setup_environment.sh
-test_notebook.py
-verify_spark.py
+
 data/
 .DS_Store
 .vscode/
 .idea/
+.env
 test_spark.py
+test_notebook.py
+verify_spark.py
+setup_environment.sh
 Cours/
-
-
