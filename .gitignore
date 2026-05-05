@@ -1,4 +1,6 @@
-
+.setup_environment.sh
+.test_notebook.py
+.verify_spark.py
 data/
 .DS_Store
 .vscode/
