@@ -7,5 +7,7 @@ data/
 .idea/
 test_spark.py
 Cours/
+*.csv
+us_accidents.parquet/
 
 
