@@ -9,5 +9,8 @@ test_spark.py
 Cours/
 *.csv
 us_accidents.parquet/
+.env
+*.py
+setup_environment.sh
 
 
