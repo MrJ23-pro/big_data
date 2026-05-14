@@ -1,93 +1,96 @@
-# big_data
+# Projet Big Data - US Accidents
 
+Projet Spark réalisé en binôme par MrJ23-pro et son binôme dans le cadre du cours Big Data.
 
+Analyse du dataset US Accidents (2016-2023, 7,7 millions d'enregistrements) avec Spark.
 
-## Getting started
+## Dataset
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+US Accidents (Sobhan Moosavi, Kaggle) : 2,8 Go de données CSV couvrant les accidents de la route aux États-Unis entre 2016 et 2023.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Lien : https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents
 
-## Add your files
+Le dataset contient 46 colonnes : informations temporelles (Start_Time, End_Time), coordonnées GPS (Start_Lat, Start_Lng), sévérité (1 à 4), données météo, État, ville, type de route, etc.
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Structure du projet
 
 ```
-cd existing_repo
-git remote add origin https://github.com/MrJ23-pro/big_data.git
-git branch -M main
-git push -uf origin main
+.
+├── README.md
+├── .gitignore
+├── project (1).ipynb    # le notebook principal exécuté
+├── project (1).html     # export HTML du notebook
+└── data/                # ignoré par git, à télécharger soi-même
+    ├── US_Accidents_March23.csv
+    └── us_accidents.parquet/
 ```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://github.com/MrJ23-pro/big_data/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
 
 ## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### 1. Cloner le repo
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```bash
+git clone https://github.com/MrJ23-pro/big_data.git
+cd big_data
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+### 2. Java 17 requis pour Spark 4.1
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Vérifier la version avec `java -version`. Si pas installé :
+- macOS : `brew install openjdk@17`
+- Linux : `sudo apt install openjdk-17-jdk`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+### 3. Environnement Python
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Python 3.10 ou plus récent.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+```bash
+python -m venv venv
+source venv/bin/activate   # macOS / Linux
+pip install pyspark==4.1.1 pyarrow jupyter pandas matplotlib seaborn plotly geopandas
+```
 
-## License
-For open source projects, say how it is licensed.
+### 4. Télécharger le dataset
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Compte Kaggle requis. Générer un token API sur kaggle.com/settings/account, puis :
+
+```bash
+pip install kaggle
+mkdir -p ~/.kaggle && mv ~/Downloads/kaggle.json ~/.kaggle/
+chmod 600 ~/.kaggle/kaggle.json
+
+mkdir -p data
+kaggle datasets download -d sobhanmoosavi/us-accidents -p data --unzip
+```
+
+Le CSV `data/US_Accidents_March23.csv` doit faire environ 2,8 Go.
+
+## Utilisation
+
+### Lancer Jupyter
+
+```bash
+source venv/bin/activate
+jupyter lab
+```
+
+Ouvrir `project (1).ipynb` et exécuter les cellules dans l'ordre. La section 1.5 écrit le Parquet partitionné par État dans `data/us_accidents.parquet/`, ce qui prend environ 15 minutes la première fois. Les sections suivantes utilisent ce Parquet et sont rapides.
+
+### Lire directement le rendu
+
+Le fichier `project (1).html` contient le notebook entièrement exécuté avec tous les graphiques. C'est suffisant pour consulter le rendu sans rien installer.
+
+## Plan du notebook
+
+1. Loading data as parquet files : ETL CSV vers Parquet partitionné par État
+2. Exploring your data : filtrage géographique, détection d'outliers, analyse du plan d'exécution Spark, distribution croisée, démonstration RDD
+3. Looking at time series : séries temporelles globales et filtrées
+4. Geographic information : trois choroplèthes par État (counts, ratio, indicateur composite, slider temporel)
+5. Conclusion
+
+## Outils utilisés
+
+- Spark 4.1.1 (PySpark) : tout le traitement de données
+- Pandas : conversion finale pour la visualisation
+- Matplotlib : bar charts et histogrammes
+- Plotly Express : choroplèthes interactives avec slider
