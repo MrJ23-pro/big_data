@@ -6,7 +6,7 @@ Analyse du dataset US Accidents (2016-2023, 7,7 millions d'enregistrements) avec
 
 ## Dataset
 
-US Accidents (Sobhan Moosavi, Kaggle) : 2,8 Go de données CSV couvrant les accidents de la route aux États-Unis entre 2016 et 2023.
+US Accidents : 2,8 Go de données CSV couvrant les accidents de la route aux États-Unis entre 2016 et 2023.
 
 Lien : https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents
 
