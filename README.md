@@ -1,6 +1,6 @@
 # Projet Big Data - US Accidents
 
-Projet Spark réalisé en binôme par MrJ23-pro et son binôme dans le cadre du cours Big Data.
+Projet Spark réalisé en binôme dans le cadre du cours Big Data.
 
 Analyse du dataset US Accidents (2016-2023, 7,7 millions d'enregistrements) avec Spark.
 
